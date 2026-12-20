@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "SRAM PUF-based mutual authentication and key establishment for resource-constrained IoT devices"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "numpy>=2.0",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -23,4 +25,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
