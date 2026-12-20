@@ -31,6 +31,11 @@ env/
 *.jks
 
 # Private PUF experimental data
+/puf_characterization/data/raw/
+/puf_characterization/data/validation/
+/puf_characterization/data/reference_vectors/
+
+# Other private data locations
 data/raw/
 data/private/
 data/experimental/
@@ -41,9 +46,12 @@ reference_data/
 # Local logs and generated outputs
 logs/
 *.log
-analysis_results/
+/analysis_results/
 
-# PUF characterization datasets and experimental results
-puf_characterization/data/
 # Generated Python package metadata
 *.egg-info/
+
+# ESP-IDF generated build artifacts
+**/build/
+**/managed_components/
+**/.vscode/
