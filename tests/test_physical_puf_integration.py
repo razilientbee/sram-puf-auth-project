@@ -1,4 +1,8 @@
+
 from hashlib import sha256
+from pathlib import Path
+
+import pytest
 
 from puf_auth.device.credentials import CredentialVersion
 from puf_auth.device.credential_store import DeviceCredentialStore
@@ -25,14 +29,11 @@ from puf_auth.verifier.session import VerifierSession
 
 
 def test_physical_sram_puf_v16_authentication(tmp_path):
-    """Verify one complete V1.6 session using an ESP32 SRAM capture."""
+    """Verify one complete V1.6 session using a dedicated ESP32 SRAM capture."""
 
     config = DEFAULT_PROTOCOL_CONFIG
 
-    project_root = __file__
-
-    from pathlib import Path
-    project_root = Path(project_root).resolve().parents[1]
+    project_root = Path(__file__).resolve().parents[1]
 
     reference_path = (
         project_root
@@ -46,11 +47,19 @@ def test_physical_sram_puf_v16_authentication(tmp_path):
         / "device_logical_to_physical_mapping.csv"
     )
 
+    # This is the original dedicated integration-test capture.
+    # It must remain separate from the ten-trial experiment dataset.
     capture_path = (
         project_root
         / "puf_characterization/data/raw/test_acquisition_phase_1/"
         / "board_01/RTC_SLOW_TEST_CAP_001.txt"
     )
+
+    if not capture_path.is_file():
+        pytest.skip(
+            "Dedicated physical integration capture is unavailable. "
+            "The ten-trial experiment uses a separate capture dataset."
+        )
 
     # Load the Verifier reference vector.
     reference_data = load_reference_vector(reference_path)
