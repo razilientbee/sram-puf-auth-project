@@ -1,0 +1,89 @@
+{
+    "board_id": "board_02",
+    "dataset": {
+        "capture_count": 100,
+        "bytes_per_capture": 256,
+        "bits_per_capture": 2048,
+        "first_capture": "b2_rtc_slow_256B_100_001.txt",
+        "last_capture": "b2_rtc_slow_256B_100_100.txt",
+        "capture_validation": "All captures passed the shared loader validation."
+    },
+    "bit_stability": {
+        "strict_stable_bits": 1533,
+        "variable_bits": 515,
+        "strict_stability_percentage": 74.853515625,
+        "mean_majority_stability_percentage": 95.9697265625
+    },
+    "byte_stability": {
+        "strict_stable_bytes": 25,
+        "variable_bytes": 231,
+        "strict_stability_percentage": 9.765625
+    },
+    "intra_device_hamming_distance": {
+        "pair_count": 4950,
+        "minimum_bits": 90,
+        "maximum_bits": 147,
+        "mean_bits": 116.96929292929293,
+        "standard_deviation_bits": 8.080470689926303,
+        "mean_percentage": 5.7113912563131315
+    },
+    "chart_documentation": [
+        {
+            "figure": "01_bit_stability_distribution",
+            "title": "Distribution of Bit Stability",
+            "graph_type": "Histogram",
+            "definition": "A histogram showing the frequency distribution of majority stability percentages across physical bit positions.",
+            "purpose": "To examine the distribution of repeatability across the captured SRAM bit positions.",
+            "indicates": "The concentration of bit positions at different majority stability levels."
+        },
+        {
+            "figure": "02_bit_stability_spatial_map",
+            "title": "Spatial Distribution of Bit Stability",
+            "graph_type": "Heatmap",
+            "definition": "A two-dimensional colour map of majority stability for each byte offset and bit position within a byte.",
+            "purpose": "To identify spatial patterns and regions of higher or lower SRAM bit stability.",
+            "indicates": "Whether stability is spatially distributed or concentrated in particular memory regions."
+        },
+        {
+            "figure": "03_byte_stability",
+            "title": "Byte-Level Stability",
+            "graph_type": "Two-panel bar and step plot",
+            "definition": "The upper panel shows the number of unique byte values observed across captures. The lower panel shows whether each byte remained strictly identical.",
+            "purpose": "To assess exact repeatability at byte granularity.",
+            "indicates": "How often byte values change and which byte offsets remain exactly constant."
+        },
+        {
+            "figure": "04_stable_variable_bits",
+            "title": "Strictly Stable and Variable Bit Positions",
+            "graph_type": "Bar chart",
+            "definition": "A comparison of the number and percentage of strictly stable and variable physical bit positions.",
+            "purpose": "To summarize the proportion of SRAM positions that remain unchanged across all characterization observations.",
+            "indicates": "The strict stability proportion of the captured SRAM region."
+        },
+        {
+            "figure": "05_spatial_block_analysis",
+            "title": "Spatial Block-Level Stability",
+            "graph_type": "Two-panel bar chart",
+            "definition": "The upper panel shows mean majority stability per 16-byte block. The lower panel shows strictly stable bit counts per block.",
+            "purpose": "To compare stability across fixed-size regions of the captured SRAM address range.",
+            "indicates": "Regional differences in average stability and strict stable-bit availability."
+        },
+        {
+            "figure": "06_hamming_distance_distribution",
+            "title": "Intra-Device Pairwise Hamming Distance",
+            "graph_type": "Histogram",
+            "definition": "A frequency distribution of Hamming distances calculated between all pairs of characterization observations.",
+            "purpose": "To quantify response variation between repeated observations of the same physical device.",
+            "indicates": "The distribution, spread and mean of intra-device Hamming distances."
+        },
+        {
+            "figure": "07_hamming_distance_matrix",
+            "title": "Pairwise Hamming Distance Matrix",
+            "graph_type": "Heatmap",
+            "definition": "A matrix in which each cell represents the Hamming distance between a pair of SRAM observations.",
+            "purpose": "To visualize pairwise variation across the complete characterization dataset.",
+            "indicates": "The relative similarity and variation among observation pairs."
+        }
+    ],
+    "interpretation_note": "This summary reports characterization statistics from the 100 Board 2 observations. No Board 2 logical reference vector is included or evaluated by this analysis."
+}

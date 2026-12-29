@@ -1,0 +1,2 @@
+board_id,observation_count,pair_count,bit_count,minimum,maximum,mean,standard_deviation,normalized_mean
+board_02,100,4950,2048,90,147,116.96929292929293,8.080470689926303,0.057113912563131315
